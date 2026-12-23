@@ -33,10 +33,16 @@
         estado.numero = estado.numero === n ? null : n;
         guardar(estado.numero);
         desenhar();
+        if (estado.numero) mostrarModelos();
       };
       $("numeros").append(b);
     });
   }
+
+  // Leva até o resultado: em tela baixa ele fica fora da vista e o toque parece não ter efeito.
+  const mostrarModelos = () => document.querySelector(".barra").parentElement.scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
 
   function montarTipos() {
     if (tipos.length < 2) return;
@@ -52,7 +58,7 @@
     const tams = criar("div", { className: "tams" });
     if (i.vendido) tams.textContent = "Vendido";
     else i.tamanhos.forEach((n) => tams.append(criar(n === estado.numero ? "b" : "span", { textContent: n })));
-    const quadro = criar("div", { className: "quadro" }, criar("img", { src: i.fotos[0], alt: "", loading: "lazy", width: 800, height: 1000 }));
+    const quadro = criar("div", { className: "quadro" }, criar("img", { src: i.fotos[0], alt: "", loading: "lazy", width: 800, height: 800 }));
     if (i.exemplo) quadro.append(criar("span", { className: "exemplo", textContent: "Exemplo" }));
     const legenda = criar("div", { className: "legenda" }, criar("div", { className: "nome", textContent: i.nome }), tams);
     if (i.preco && !i.vendido) legenda.append(criar("div", { textContent: i.preco }));

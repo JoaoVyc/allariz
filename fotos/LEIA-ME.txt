@@ -1,10 +1,20 @@
-Crie aqui uma pasta para cada modelo. O nome da pasta é a ficha do sapato:
+JEITO MAIS RÁPIDO
 
-  Chinelo Bubble Rosa 35 36 38
-  Tênis Shoot Branco PJ7538 37 R$90
-  Sapatilha Laço Preta 36 vendido
+1. Jogue as fotos de um sapato aqui.
+2. Selecione todas elas, aperte F2, escreva o nome e os números e dê Enter:
 
-Obrigatório: nome e números. Opcional: referência PJ, preço, "vendido".
-A primeira foto (ordem do nome do arquivo) é a capa.
+     Chinelo Bubble Rosa 35 36 38
 
-Depois, dê dois cliques em "Organizar fotos.bat".
+   O Windows numera sozinho: "Chinelo Bubble Rosa 35 36 38 (1)", "(2)"...
+3. Repita com o próximo sapato. No fim, dois cliques em "Organizar fotos.bat".
+
+Se preferir, use uma pasta por sapato, com esse mesmo nome.
+
+O QUE DÁ PARA ESCREVER NO NOME
+
+  Tênis Shoot Branco 35 ao 38        do 35 ao 38, todos
+  Tênis Shoot Branco 37 R$90         com preço
+  Tênis Shoot Branco PJ7538 37       com referência
+  Sapatilha Laço Preta 36 vendido    aparece como vendida
+
+A primeira foto é a capa.
