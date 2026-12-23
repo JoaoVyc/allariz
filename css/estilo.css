@@ -1,0 +1,107 @@
+@font-face{font-family:"Schibsted Grotesk";src:url("../fontes/schibsted-grotesk.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Fondamento";src:url("../fontes/fondamento-italic.woff2") format("woff2");font-style:italic;font-display:swap}
+
+:root{
+  --papel:#ffffff;
+  --tinta:#000000;
+  --texto:#5b565e;
+  --linha:#dcd9de;
+  --palmilha:#dfe7f2;   /* azul do chinelo jeans */
+  --rosa:#c81e6a;       /* rosa do chinelo Petite Jolie */
+  --margem:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.pular{position:absolute;left:-999px}
+.pular:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:9}
+
+.topo{display:flex;justify-content:space-between;align-items:center;padding:14px var(--margem)}
+.marca{font:italic 400 2.1rem/1.2 "Fondamento",cursive;text-decoration:none}
+.falar{text-underline-offset:4px;padding:10px 0}
+
+.abertura{padding:clamp(20px,5vw,56px) var(--margem) 0}
+h1{font-weight:700;font-size:clamp(2.35rem,7.4vw,5.6rem);line-height:1;letter-spacing:-.04em}
+.abertura p{color:var(--texto);max-width:46ch;margin-top:14px;font-size:clamp(1.0625rem,1.4vw,1.25rem)}
+
+/* As palmilhas: cada número é um pé um pouco maior que o anterior */
+.numeros{display:flex;align-items:flex-end;gap:clamp(3px,1.4vw,22px);margin-top:clamp(24px,4vw,48px);max-width:1080px}
+.numero{flex:1 1 0;min-width:0;max-width:128px;padding:0;position:relative;display:block}
+.numero svg{display:block;width:100%;height:auto;overflow:visible}
+.numero .forma{fill:var(--palmilha);transition:fill .15s}
+.numero text{font:700 35px "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.04em;fill:var(--tinta);text-anchor:middle}
+.numero:hover .forma{fill:#c5d3e8}
+.numero[aria-pressed=true] .forma{fill:var(--rosa)}
+.numero[aria-pressed=true] text{fill:#fff}
+.numero:focus-visible{outline-offset:2px;border-radius:40% 40% 30% 30%}
+
+.modelos{padding-top:clamp(28px,4vw,56px);outline:0}
+.barra{position:sticky;top:0;z-index:2;background:var(--papel);padding:12px var(--margem);display:flex;flex-wrap:wrap;gap:4px 32px;align-items:center;justify-content:space-between}
+#resultado{font-weight:700;font-size:1.1875rem}
+#resultado button{font-weight:400;text-decoration:underline;text-underline-offset:4px;padding:8px;margin-left:4px;font-size:1.0625rem}
+.tipos{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--margem)*-1);padding-inline:var(--margem)}
+.tipos::-webkit-scrollbar{display:none}
+.tipos button{white-space:nowrap;padding:10px 0;color:var(--texto);box-shadow:inset 0 -2px transparent}
+.tipos button[aria-pressed=true]{color:var(--tinta);font-weight:600;box-shadow:inset 0 -2px var(--tinta)}
+.tipos button:focus-visible{outline-offset:-3px}
+
+.grade{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:28px 3px}
+@media(min-width:800px){.grade{grid-template-columns:repeat(3,1fr);gap:40px 4px}}
+@media(min-width:1280px){.grade{grid-template-columns:repeat(4,1fr)}}
+.par{display:block;width:100%;height:100%;text-align:left;padding:0;text-decoration:none}
+.par:focus-visible{outline-offset:-3px}
+.quadro{position:relative;aspect-ratio:4/5;background:#eef0f3;overflow:hidden}
+.quadro img{width:100%;height:100%;object-fit:cover}
+.exemplo{position:absolute;left:10px;bottom:10px;background:#fff;font-size:.875rem;line-height:1;padding:6px 8px}
+.legenda{padding:10px 12px 0}
+.grade li:first-child .legenda{padding-left:12px}
+.nome{font-weight:600;line-height:1.3}
+.tams{color:var(--texto);display:flex;flex-wrap:wrap;gap:0 .6em;font-variant-numeric:tabular-nums}
+.tams b{color:var(--rosa);font-weight:700}
+.vendido .quadro img{opacity:.35}
+
+.vazio{padding:24px var(--margem) 40px}
+.vazio p{margin-bottom:16px}
+.botao{display:inline-block;background:var(--rosa);color:#fff;font-weight:600;font-size:1.125rem;padding:15px 26px;border-radius:999px;text-decoration:none;text-align:center}
+.botao:hover{background:#a81658}
+
+.rodape{padding:64px var(--margem) 40px;max-width:calc(62ch + var(--margem)*2)}
+.rodape .aviso{color:var(--texto);font-size:.9375rem;margin-top:12px}
+
+.ficha{border:0;padding:0;background:var(--papel);color:var(--tinta);width:100%;height:100%;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}
+.ficha::backdrop{background:rgb(0 0 0/.45)}
+.fechar{position:fixed;top:12px;right:12px;z-index:3;background:#fff;padding:11px 18px;border-radius:999px;font-weight:600}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho:focus-visible{outline-offset:-3px}
+.trilho img{flex:0 0 100%;width:100%;aspect-ratio:4/5;max-height:64vh;object-fit:cover;scroll-snap-align:start;background:#eef0f3}
+.miniaturas{display:flex;gap:3px;padding-top:3px;overflow-x:auto}
+.miniaturas:empty{display:none}
+.miniaturas button{padding:0;flex:0 0 64px}
+.miniaturas img{width:64px;height:80px;object-fit:cover;opacity:.5}
+.miniaturas [aria-current=true] img{opacity:1}
+.dados{padding:22px var(--margem) 40px}
+h2{font-size:clamp(1.75rem,3vw,2.6rem);line-height:1.08;letter-spacing:-.03em}
+.detalhe{color:var(--texto);margin-top:8px}
+.detalhe:empty{display:none}
+#fichaTamanhos{margin:22px 0}
+.escolha{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.escolha button{min-width:58px;min-height:52px;font-weight:600;font-size:1.1875rem;background:var(--palmilha);border-radius:26px}
+.escolha button[aria-pressed=true]{background:var(--rosa);color:#fff}
+.ajuda{color:var(--texto);margin-top:14px;max-width:44ch}
+@media(max-width:799px){.dados .botao{display:block}}
+@media(min-width:800px){
+  .ficha{width:min(1080px,92vw);height:min(720px,90vh);margin:auto;overflow:hidden}
+  .ficha[open]{display:grid;grid-template-columns:1fr 1fr}
+  .fechar{position:absolute;background:var(--palmilha)}
+  .fotos{height:100%;min-height:0;display:flex;flex-direction:column}
+  .trilho{flex:1;min-height:0}
+  .trilho img{height:100%;max-height:none;aspect-ratio:auto}
+  .dados{padding:84px 48px 40px;overflow:auto}
+}
+@media(prefers-reduced-motion:no-preference){.trilho{scroll-behavior:smooth}}

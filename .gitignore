@@ -1,0 +1,7 @@
+# Fotos originais ficam só no computador: são pesadas e guardam o GPS de onde foram tiradas.
+fotos/*
+!fotos/LEIA-ME.txt
+imagens/produtos_novo/
+__pycache__/
+.DS_Store
+Thumbs.db

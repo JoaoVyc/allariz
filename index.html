@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allariz: calçados Petite Jolie por número</title>
+<meta name="description" content="Os pares Petite Jolie que ficaram da loja Allariz. Escolha seu número e veja o que tem.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#modelos">Ir para os modelos</a>
+
+<header class="topo">
+  <a class="marca" href="#" aria-label="Allariz, início">Allariz</a>
+  <a class="falar" data-contato>Falar com a gente</a>
+</header>
+
+<main>
+  <section class="abertura">
+    <h1>Qual é o seu número?</h1>
+    <p>A loja Allariz fechou, mas estes pares Petite Jolie ficaram. Toque no seu número para ver os que servem em você.</p>
+    <div class="numeros" id="numeros" role="group" aria-label="Escolha seu número"></div>
+  </section>
+
+  <section class="modelos" id="modelos" tabindex="-1" aria-label="Modelos">
+    <div class="barra">
+      <p id="resultado" role="status"></p>
+      <div class="tipos" id="tipos" role="group" aria-label="Tipo de calçado"></div>
+    </div>
+    <ul class="grade" id="grade"></ul>
+    <div class="vazio" id="vazio" hidden>
+      <p>Nenhum par desse tipo no seu número.</p>
+      <button type="button" class="botao" id="verTodos">Ver todos os modelos</button>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Gostou de algum? Chame a gente e combine direto. O site só mostra os pares, não faz venda.</p>
+  <p class="aviso">Petite Jolie é marca de seus donos. Este não é um site oficial da marca.</p>
+</footer>
+
+<dialog class="ficha" id="ficha" aria-labelledby="fichaNome">
+  <button type="button" class="fechar" id="fechar">Fechar</button>
+  <div class="fotos">
+    <div class="trilho" id="trilho" tabindex="0" aria-label="Fotos do modelo"></div>
+    <div class="miniaturas" id="miniaturas"></div>
+  </div>
+  <div class="dados">
+    <h2 id="fichaNome"></h2>
+    <p class="detalhe" id="fichaDetalhe"></p>
+    <div id="fichaTamanhos"></div>
+    <a class="botao" id="interesse">Tenho interesse</a>
+    <p class="ajuda" id="ajuda" role="status"></p>
+  </div>
+</dialog>
+
+<noscript><p style="padding:24px">Ative o JavaScript do navegador para ver os modelos.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Crie aqui uma pasta para cada modelo. O nome da pasta é a ficha do sapato:
+
+  Chinelo Bubble Rosa 35 36 38
+  Tênis Shoot Branco PJ7538 37 R$90
+  Sapatilha Laço Preta 36 vendido
+
+Obrigatório: nome e números. Opcional: referência PJ, preço, "vendido".
+A primeira foto (ordem do nome do arquivo) é a capa.
+
+Depois, dê dois cliques em "Organizar fotos.bat".
